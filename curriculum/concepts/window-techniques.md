@@ -1,6 +1,6 @@
 ---
-repo: ata-code-puzzles-set-one (ExpandingWindow/KRepeatingElements, ExpandingWindow/MinimumWindow)
-activity: 10 KRepeatingElements, MinimumWindow
+repo: ata-code-puzzles-set-one (ExpandingWindow/KRepeatingElements, ExpandingWindow/MinimumWindow); ata-code-puzzles-set-two (SlidingWindow/DistinctElements, SlidingWindow/MinimumSumSubset)
+activity: 10 KRepeatingElements, MinimumWindow; 18 DistinctElements, MinimumSumSubset
 concepts: [C102, C103]
 gap_types: [Definitional, Procedural, Tradeoff]
 status: draft
@@ -76,6 +76,13 @@ static int longestUnique(String s) {
   single expanding window doesn't work directly. Standard fixes: run the window once for each possible number of distinct
   characters `u = 1..26` (O(26·n)), or divide and conquer by splitting on characters that appear fewer than `k` times.
   The source labels it "Expanding Window Technique" without mentioning this.
+- [ACTIVITY] **ATA 18 SlidingWindow/MinimumSumSubset**: "find the contiguous sublist of given length k that has the minimum
+  sum value", `[1, 3, 4, 2, 8, 5, 3]`, `k = 3` → `8`. This is the canonical **fixed-size** window: keep a running sum and
+  add the new element while subtracting the one that left.
+- [ACTIVITY] **ATA 18 SlidingWindow/DistinctElements**: "find the number of distinct elements in every subset of size k",
+  `[1, 3, 4, 2, 2, 5, 2]`, `k = 3` → `[3, 3, 2, 2, 2]`. A fixed window plus a frequency map; drop a key when its count hits 0
+  and `map.size()` is the answer for each window ([maps-and-sets](maps-and-sets.md)). Note the Javadoc says "subset" but
+  means contiguous **sublist**, and the attribution comment is misspelled `// CodCite:`.
 - [ACTIVITY] Two-pointer techniques in module 18 are close relatives. See [two-pointers](two-pointers.md).
 
 ## Check yourself
