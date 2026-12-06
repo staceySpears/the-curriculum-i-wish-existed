@@ -80,7 +80,7 @@ POST   /books                 {"title":""}                          → 400  {"e
   (or `/shows`), and it returns `204 No Content` when there are no shows instead of `200 []`.
   `POST /{showId}/season/{seasonNumber}/episode` declares path variables but reads show id and season from the body.
   **Flag (source):** `VideoContentServiceApplication`'s Javadoc ("Provides inversion of control for the SNS MLP by
-  instantiating all of the dependencies needed by the SubscriptionDebugUtil") is copy-pasted from an unrelated project.
+  instantiating all of the dependencies needed by the SubscriptionDebugUtil") is copy-pasted from ATA 02 GroupWork/SubscribeAndSave's `App` class.
 - [ACTIVITY] **ATA 14, P4, LBC, P5, CAP**: every project is a Spring REST service following (or deviating from) these
   conventions. Use this card as a review checklist. See [spring-boot](spring-boot.md).
 

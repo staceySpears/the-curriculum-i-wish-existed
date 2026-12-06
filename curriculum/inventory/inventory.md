@@ -153,7 +153,7 @@ primary sources: the expected output is the spec.
 | 04 | ata-week-5 | GroupWork/ShoppingAdvisor | Team: extend an abstract `ShoppingAdviserWidget` with `EditorialAdviserWidget`, update the PlantUML class diagram, use polymorphism in the renderer (Phases 0–3). | code |
 | 04 | ata-week-5 | Inheritance/FlowerGarden | Override `equals`/`hashCode` across `Flower` → `SymbolicFlower` so catalog search works for subclass instances (Phases 0–2). | tests |
 | 04 | ata-week-5 | Inheritance/VisitorLogs | Create `Visit` subclasses (Amazon/Zappos/Test) that override visualization methods; return them from `VisitFactory`. | code |
-| 05 | ata-week-7 | HandlingExceptions/Bank | Implement deposit/withdraw/transfer with custom checked exceptions (`InvalidInput`, `InsufficientFunds`) and a `Validator`. | code |
+| 05 | ata-week-7 | HandlingExceptions/Bank | Implement deposit/withdraw/transfer with custom exceptions (checked `InsufficientFunds`, unchecked `InvalidInput`) and a `Validator`. | code |
 | 05 | ata-week-7 | HandlingExceptions/Cookies | Implement `CookiePackager`/`ProductionLine`: catch size exceptions (→ crumble), propagate allergen exceptions, wrap into `CookieProductionException`. | md (hints) |
 | 05 | ata-week-7 | Mocks/Portfolio | Use Mockito to isolate `PortfolioManager` from `StockExchangeClient`; also test `Portfolio` encapsulation (defensive copies). | tests |
 | 05 | ata-week-7 | Mocks/Subscription | Fill `TODO`s: replace real DAOs with `@Mock`/`@InjectMocks`, stub with `when(...)`, assert interactions with `verify(...)`. | code |
@@ -260,6 +260,23 @@ Foundations flags:
 22. F11 `mad-libs` has no instructions and no solution; it cannot be mapped beyond its title. Its pre-lesson/debrief will be marked as reconstructed.
 23. Several Foundations files contain **your own learner notes** (e.g. "I was only able to complete this by watching the Loom video", "Targeted Session: StringBuilder 11-04-21", attempts left in comments). These are history, not instructions; they are not quoted as instructions.
 24. External services the Foundations activities call — `boredapi.com`, `fruityvice.com`, `openlibrary.org`, `jservice.kenzie.academy` — may no longer be online. The debriefs say how to proceed offline using the JSON files checked into the repos (`input.txt`, `demo.txt`, `all_fruits.json`, `clues.json`).
+
+Flags found while writing Phase 5 (same rule: reported, not fixed):
+
+25. `ata-week-2/Debugging/WordAnalyzer` — the checked-in `countRepeatedCharacters` still starts its loop at `i = 1` (the planted bug), so `"aabbcdaaaadcbb"` yields 3, not the expected 4 (hand-traced). Its test Javadoc mentions "the Brazil package" (Amazon-internal build tool).
+26. `ata-week-2/UnitTesting/KenzieMath` — Javadoc says "MAX_INTEGER/MIN_INTEGER"; the Java constants are `Integer.MAX_VALUE`/`MIN_VALUE`.
+27. `ata-week-4/GroupActivity/BigSpender` — test name typo `compareTo_withEarlierCustomerName_returnsPostiive`.
+28. `ata-week-7/Mocks/Subscription` — uses `MockitoAnnotations.initMocks(this)`, deprecated since Mockito 3.4.
+29. `ata-unit-two-project` Lambda handlers — leftover comment `// Handler value: example.Handler`; handlers log `System.getenv()` (on Lambda this includes temporary AWS credentials).
+30. `ata-unit-three-project/createPipeline.sh` (pattern repeated in P4/P5) — pipeline template fetched from a boot-camp S3 URL that may be gone; `GithubToken` parameter lacks `NoEcho`.
+31. `ata-week-12/.../RecursiveMagicIndex.java` — typo "is a an index".
+32. `ata-week-14/StacksAndQueues/PalindromeChecker` — raw type `new LinkedList()`.
+33. `ata-week-14/GroupWork/KenzieJavaCompiler` — checked-in learner `check()` pushes every non-closing character onto a raw `Stack`, so real files always report unbalanced.
+34. `ata-code-puzzles-set-one` — `KRepeatingElements` Javadoc example says `result = aaa` but the method returns `int` (3); the problem isn't solvable by a plain expanding window (needs a per-distinct-count window or divide-and-conquer). Shared `Node` Javadoc says "`TreeNode`".
+35. `ata-week-17/GroupWork/KenzieEventPlanner` — three handlers share the Javadoc "Handles requests to get an event by ID."; `gsiDesign.txt` contains the answered questions followed by a second blank copy; a `bin/` build folder is committed.
+36. `ata-week-28/AdvancedCaching/GoodReads` — hint `// String key = "books-read::" + "::" + userId + year;` doubles the separator and omits one between `userId` and `year` (collision risk).
+37. `ata-code-puzzles-set-two/SlidingWindow/DistinctElements` — "every subset of size k" means contiguous sublist; comment typo `// CodCite:`.
+38. `ata-unit-five-project` — checked-in `ReferralService.getReferralLeaderboard()` calls `executor.shutdown()` on the instance's long-lived pool, so a second call would be rejected; exceptions swallowed with `printStackTrace()`.
 
 ## Open questions
 
