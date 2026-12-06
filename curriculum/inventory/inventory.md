@@ -278,6 +278,13 @@ Flags found while writing Phase 5 (same rule: reported, not fixed):
 37. `ata-code-puzzles-set-two/SlidingWindow/DistinctElements` — "every subset of size k" means contiguous sublist; comment typo `// CodCite:`.
 38. `ata-unit-five-project` — checked-in `ReferralService.getReferralLeaderboard()` calls `executor.shutdown()` on the instance's long-lived pool, so a second call would be rejected; exceptions swallowed with `printStackTrace()`.
 
+39. `ata-week-12/Recursion` — checked-in learner state: both `Countdown` methods are still placeholders; in `LinkedList`, `sumRecursive`/`reverseRecursive` assign `this.head = head` (so `sum()` empties the list), `reverseRecursive` returns an empty list, and `size`/`contains`/`max`/`hashCode`/`equals` still throw `UnsupportedOperationException`.
+40. `ata-week-14/DynamoDBScan/IceCream` — `ReceiptDAO.getReceiptsPaginated` Javadoc says "At least limit number of records will be retrieved"; `Limit` is an upper bound on items evaluated ("at most").
+41. `ata-week-16/LambdaExpressions` — learner `PriceCalculator` discards `priceComputer.apply(price)` and adds the original price; `PriceManager` computes with loops and never calls `calculateTotalPrices` (TODOs unaddressed); `CustomerManager` calls `checkCustomer` twice per customer.
+42. `ata-week-17` — learner `ShowController.addEpisode` maps `{showId}`/`{seasonNumber}` in the path but reads them from the body; `seasonNumber` is `String` in `getEpisode`, `Integer` in `getAllEpisodes`. `IceCreamParlor/Receipts-tabledesign.txt` uses `double` for money; `test-results/` committed.
+43. `ata-code-puzzles-set-one` — all seven activities' methods are checked in as unimplemented stubs; tests fail as committed.
+44. `ata-unit-three-project` — single commit "submission1" is incomplete: `App` lacks `@Module`, `ExpenseServiceComponent` is empty, `addExpenseItemToList`/`removeExpenseItemFromList` are stubs; `TaskThreeTest` and Task 4 integration tests fail as committed.
+
 ## Open questions
 
 All resolved:
