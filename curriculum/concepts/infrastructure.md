@@ -102,7 +102,8 @@ artifacts:
   `buildScripts/` alongside `buildspec.yml`, `integrationspec.yml`, and `runIntegrationTests.sh`.
   **Flag:** the S3 template URL is a boot-camp-hosted dependency and may no longer exist. Point at the local
   `buildScripts/CICDPipeline-*.yml` with `--template-body file://…` instead. **Flag (security):** `GITHUB_TOKEN` is passed
-  as a plain stack parameter. Unless the template marks it `NoEcho`, it shows up in the CloudFormation console.
+  as a stack parameter, and the local `buildScripts/CICDPipeline-Unit3.yml` declares `GithubToken` as `Type: String`
+  without `NoEcho: true`, so the token is visible in the CloudFormation console. Rotate it after the course.
 - [ACTIVITY] **ATA 19** `runLocalRedis.sh` (`docker run -d --network kenzie-local --name redis-stack -p 6379:6379 -p 8001:8001
   redis/redis-stack:latest`). **P4** `local-dynamodb.sh` ("Waiting 10 seconds for dynamodb to boot…"). Integration tests
   then target localhost. See [test-types](test-types.md).
