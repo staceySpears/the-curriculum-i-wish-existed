@@ -1,7 +1,7 @@
 ---
 repo: ata-unit-three-project
 activity: ata-unit-three-project (project)
-concepts: [C65, C66, C85, C77, C78, C69, C70, C14, C16, C62, C63]
+concepts: [C65, C66, C85, C77, C78, C69, C70, C09, C10, C15, C16, C17, C62, C63]
 gap_types: [Conceptual bridge, Procedural, Environment, Contextual]
 status: draft
 ---

@@ -1,7 +1,7 @@
 ---
 repo: ata-week-16
 activity: LambdaExpressions/PriceManager
-concepts: [C87, C88, C89, C75, C48, C49, C50, C51, C25]
+concepts: [C87, C88, C89, C75, C48, C49, C50, C51, C25, C08, C09]
 gap_types: [Conceptual bridge, Procedural, Debugging]
 status: draft
 ---

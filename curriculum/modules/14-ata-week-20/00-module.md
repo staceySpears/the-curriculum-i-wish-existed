@@ -1,7 +1,7 @@
 ---
 repo: ata-week-20
 activity: (repo: Application, UserSystem, IntegrationTests, IntegrationTestPlan.md)
-concepts: [C15, C03, C67, C84, C86, C17, C63]
+concepts: [C09, C03, C67, C84, C86, C15, C63]
 gap_types: [Procedural, Environment, Contextual]
 status: draft
 ---

@@ -91,9 +91,9 @@ ledger the curriculum must reconcile against (every row below must end up with a
 | 19 | ata-week-28 | 2 | 0 |
 | 20 | ata-unit-five-project | 1 (4 tasks) | 0 |
 | 21 | ata-capstone-project (team) | 1 | 0 |
-| | **Total** | **71** | **6** |
+| | **Total** | **70** | **6** |
 
-**Grand total: 100 activities** (29 Foundations + 71 ATA).
+**Grand total: 99 activities** (29 Foundations + 70 ATA). (An earlier draft said 71/100; the rows have always summed to 70.)
 
 **Missing weeks:** no repos exist for weeks 3, 6, 9–11, 13, 15, 18–19, 21–24, 26–27. The curriculum cannot map what
 isn't there; Module numbers therefore don't equal week numbers.
@@ -284,6 +284,10 @@ Flags found while writing Phase 5 (same rule: reported, not fixed):
 42. `ata-week-17` — learner `ShowController.addEpisode` maps `{showId}`/`{seasonNumber}` in the path but reads them from the body; `seasonNumber` is `String` in `getEpisode`, `Integer` in `getAllEpisodes`. `IceCreamParlor/Receipts-tabledesign.txt` uses `double` for money; `test-results/` committed.
 43. `ata-code-puzzles-set-one` — all seven activities' methods are checked in as unimplemented stubs; tests fail as committed.
 44. `ata-unit-three-project` — single commit "submission1" is incomplete: `App` lacks `@Module`, `ExpenseServiceComponent` is empty, `addExpenseItemToList`/`removeExpenseItemFromList` are stubs; `TaskThreeTest` and Task 4 integration tests fail as committed.
+45. `ata-unit-four-project` — hand-traced: `CloseReservationTask` decides from the queued snapshot's `getTicketPurchased()`, so a ticket bought after it was queued is rewritten as closed and unpurchased once the window passes; `PurchasedTicketService.purchaseTicket` loads before its null check, and an unknown id NPEs. `MetricsRegistryTest` is fully commented out.
+46. `ata-lbc-project` (team) — `books_table.yaml` keys on `"ISBN"`; `BookRecord` maps `"isbn"` (case-sensitive mismatch). `getBookByTitle(@PathVariable("title") String author)` misnames its parameter.
+47. `ata-week-25` — `FileProcessor.filterDocs` filters on the literal `".txt, .md"`; `ProductInventory.findProductNames()` is commented out while its test calls it (test source won't compile); stubs remain in `StreamDrills`, `TransactionQuestions`, `OptionalDrills`, `CollectingDrills`, and the `optionals/` Publisher.
+48. `ata-week-28` — learner GoodReads `getBooksReadInYear` ignores the cache read and never writes, and invalidates key `userId`; Leaderboard `CacheClient.setValue`/`getValue` check `jedis != null` instead of `key == null`.
 
 ## Open questions
 

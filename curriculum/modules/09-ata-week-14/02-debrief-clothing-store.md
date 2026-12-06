@@ -1,7 +1,7 @@
 ---
 repo: ata-week-14
 activity: DynamoDBScan/ClothingStore
-concepts: [C77, C78, C79, C80, C81, C17, C56, C69, C70, C57, C31, C97, C39]
+concepts: [C77, C78, C79, C80, C81, C15, C16, C56, C69, C70, C57, C31, C97, C39]
 gap_types: [Conceptual bridge, Procedural, Contextual, Environment]
 status: draft
 ---

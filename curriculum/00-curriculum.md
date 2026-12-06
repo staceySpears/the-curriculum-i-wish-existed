@@ -51,7 +51,7 @@ Synonyms are given where each term is first defined.
 
 ### Ledger
 
-- 100 activities (29 Foundations + 71 ATA): see [inventory/inventory.md](inventory/inventory.md).
+- 99 activities (29 Foundations + 70 ATA): see [inventory/inventory.md](inventory/inventory.md).
 - 119 concepts: see [inventory/concepts.md](inventory/concepts.md).
 - Gaps and bridges: see [inventory/gaps.md](inventory/gaps.md).
 - QA: see [qa/checklist.md](qa/checklist.md).

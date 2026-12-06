@@ -238,7 +238,7 @@ Revised after the scope and depth answers (Foundations included, teach-from-zero
 - **~57 concept cards** after merges; final list in [00-curriculum.md](../00-curriculum.md#concept-cards).
 - **8 module-local lessons** (debugger, overflow, StringBuilder internals, utility classes, binary search, filter
   expressions, hash lookup, stack-based matching).
-- **100 activity debriefs**, one per inventory row (29 Foundations + 71 ATA).
+- **99 activity debriefs**, one per inventory row (29 Foundations + 70 ATA).
 - Notes are folded into the module overviews (`00-module.md`) and debriefs.
 
 <details><summary>Original (pre-answer) estimate</summary>
@@ -249,7 +249,7 @@ Revised after the scope and depth answers (Foundations included, teach-from-zero
 - **8 module-local lessons** (debugger, overflow, StringBuilder, statics/utility classes, binary search, filter
   expressions, hash-lookup).
 - **19 notes** folded into module overviews/debriefs.
-- **71 activity debriefs**, one per inventory row.
+- **70 activity debriefs**, one per inventory row.
 - The depth answer (§11 Q3) decides whether C19, C23, C29–C32 get full cards (teach-from-zero) or one-paragraph
   refreshers pointing to Foundations (reference manual).
 
