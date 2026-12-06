@@ -101,7 +101,7 @@ from the earlier card).
 | C08 | Mockito mocking | THIN | Def, Ctx, Trd (mock vs fake vs real), Proc, Dbg | card | 05 |
 | C09 | Unit vs integration tests | MISSING | Def, Trd, Pre | card | 09 |
 | C10 | Introspection tests | MISSING | Ctx, Dbg, Pre | note in Mod 04 | 04 |
-| C11 | UML / PlantUML | THIN | Def, Proc, Pre | card | 03 |
+| C11 | UML / PlantUML | THIN | Def, Proc | card | F22 |
 | C12 | Code coverage / Jacoco | MISSING | Def, Ctx, Pre | note in Mod 07 | 07 |
 | C13 | Checkstyle | MISSING | Ctx, Dbg, Pre | note in Mod 01 | 01 |
 | C14 | Git + Classroom | MISSING | Proc, Pre | note in Mod 01 | 01 |
@@ -109,12 +109,12 @@ from the earlier card).
 | C16 | AWS CLI / credentials / Vocareum | MISSING | Proc, Dbg, Pre | card | 09 |
 | C17 | CI/CD pipeline | MISSING | Def, Ctx, Pre | card | 14 |
 | C18 | Group Work roles | MISSING | Proc | note in Mod 02 | 02 |
-| C19 | Classes, objects, constructors | MISSING | Pre | note in Mod 01 → points to Foundations (if confirmed) | 01 |
-| C20 | Encapsulation | MISSING | Def, Ctx, Trd, Pre | card | 01 |
+| C19 | Classes, objects, constructors | MISSING → THIN (F14/F15/F19 do it, never explain it) | Def, Ctx, Pre | card | F14 |
+| C20 | Encapsulation | MISSING → THIN (F15 private fields) | Def, Ctx, Trd | card | F15 |
 | C21 | Immutability / defensive copy | MISSING | Def, Ctx, Dbg | card | 05 |
 | C22 | Integer overflow | MISSING | Def, Dbg | lesson 02 | 02 |
-| C23 | Arrays | MISSING | Trd (array vs List), Pre | note in Mod 03 | 01 |
-| C24 | String immutability / StringBuilder | MISSING | Def, Ctx, Trd, Pre | lesson 03 | 02 |
+| C23 | Arrays | MISSING → THIN (F05/F07/F13 exercises) | Def, Trd (array vs List) | card | F05 |
+| C24 | String immutability / StringBuilder | MISSING → THIN (F16 how, not why) | Def, Ctx, Trd | card (strings) + lesson 03 | F16 |
 | C25 | equals/hashCode contract | MISSING | Def, Ctx, Dbg, Brg | card | 03 |
 | C26 | Comparable | MISSING | Def, Ctx, Trd (vs Comparator), Dbg | card | 03 |
 | C27 | Comparator | MISSING | Def, Trd | card (merged with C26) | 03 |
@@ -123,7 +123,7 @@ from the earlier card).
 | C30 | Set / HashSet | MISSING | Def, Ctx, Pre | card (collections) | 10 |
 | C31 | Stack & Queue | MISSING | Def, Ctx, Trd (`Stack` class vs `Deque`) | card | 09 |
 | C32 | Generics | MISSING | Def, Pre | card | 03 |
-| C33 | Enums | MISSING | Def, Ctx, Pre | note in Mod 03 | 03 |
+| C33 | Enums | MISSING → THIN (F21) | Def, Ctx | card | F21 |
 | C34 | Interfaces | MISSING | Def, Ctx, Trd | card | 05 |
 | C35 | Abstract classes | MISSING | Def, Trd | card (merged with C34) | 04 |
 | C36 | Inheritance | MISSING | Def, Ctx, Trd, Dbg | card | 04 |
@@ -133,7 +133,7 @@ from the earlier card).
 | C40 | Custom exceptions | MISSING | Ctx, Proc | card (exceptions) | 05 |
 | C41 | try/catch, propagate, wrap | MISSING | Proc, Ctx, Dbg | card (exceptions) | 05 |
 | C42 | Exception translation across layers | MISSING | Ctx, Brg, Pre | card (exceptions) | 02 |
-| C43 | Input validation / guard clauses | MISSING | Ctx, Trd (return false vs throw), Pre | card | 01 |
+| C43 | Input validation / guard clauses | MISSING → THIN (F15, F25) | Ctx, Trd (return false vs throw) | card | F15 |
 | C44 | static / constants | MISSING | Def, Ctx, Trd, Dbg | lesson 06 | 06 |
 | C45 | Utility classes | MISSING | Ctx, Trd | lesson 06 | 06 |
 | C46 | Builder pattern | MISSING | Def, Ctx, Trd, Pre | card | 02 |
@@ -150,7 +150,7 @@ from the earlier card).
 | C57 | ZonedDateTime & converters | MISSING | Ctx, Pre | note in Mod 09 | 09 |
 | C58 | Concurrency / ExecutorService | MISSING | Def, Ctx, Trd, Dbg | card | 15 |
 | C59 | Logging | MISSING | Ctx, Trd (vs println), Pre | note in Mod 07 | 07 |
-| C60 | Console input | MISSING | Pre | note in Mod 02 | 02 |
+| C60 | Console input | MISSING → THIN (F04 onward) | Def, Dbg (`nextInt` + `nextLine`) | card | F04 |
 | C61 | UUID | MISSING | Ctx, Pre | note in Mod 06 | 06 |
 | C62 | Layered architecture | THIN | Def, Ctx, Trd, Brg, Pre | card | 02 |
 | C63 | DAO pattern | THIN | Def, Ctx, Brg, Pre | card | 02 |
@@ -198,7 +198,51 @@ from the earlier card).
 | C105 | Greedy | THIN | Def, Ctx, Dbg (counterexamples) | card | 18 |
 | C106 | Sorting as preprocessing | MISSING | Ctx, Brg, Pre | note in C26 card | 03 |
 
+## Foundations additions
+
+[ADDED] Foundations-only concepts (C107–C119). The Foundations repos are better instructed than ATA (numbered
+exercises with expected output), but they share the ATA pattern: *what* to type, never *why* or *when*.
+
+| ID | Concept | Status | Gap types | Deliverable | First needed |
+|---|---|---|---|---|---|
+| C107 | Running a Java program | THIN | Def, Proc, Dbg | card | F01 |
+| C108 | Variables, types, arithmetic | THIN | Def, Dbg (int division) | card | F02 |
+| C109 | Conditionals | THIN | Ctx (ordering conditions) | card | F03 |
+| C110 | Loops (incl. `do-while`) | THIN | Trd (`for` vs `while` vs for-each), Dbg (infinite, off-by-one), Pre (`do-while` in F25) | card | F06 |
+| C111 | Methods, overloading | THIN | Def, Ctx (why extract a method) | card | F09 |
+| C112 | String API | THIN | Def, Dbg (indices are 0-based, end-exclusive) | card (strings) | F12 |
+| C113 | Overriding `toString` | MISSING | Def, Ctx | note in classes card | F21 |
+| C114 | HTTP basics | MISSING | Def, Ctx, Dbg (status codes, offline APIs) | card (http-and-json) | F24 |
+| C115 | Files and CSV | THIN | Proc, Dbg (paths, headers) | card | F25 |
+| C116 | 2-D arrays | THIN | Def | note in arrays card | F28 |
+| C117 | Singleton | THIN (comment says "there can be only one") | Def, Trd (global state, testability) | card (creational patterns) | F24 |
+| C118 | Third-party libraries via Gradle | MISSING | Def, Proc, Pre | card (gradle-and-libraries) | F13 |
+| C119 | `Random` / simulation | THIN | Dbg (seeding, bounds) | note in loops card | F13 |
+
+Foundations-only bridges:
+
+| Bridge | From → To | The connection |
+|---|---|---|
+| B14 | F17 `ArrayList` → 03 `ItineraryList` / `ATAStringBuilder` | Foundations used growable lists; Mod 03 makes you build the growth yourself. |
+| B15 | F22/F23 UML → 03/04 PlantUML | Same diagram, now written as text so it can be versioned and tested. |
+| B16 | F25/F28 exceptions → 05 HandlingExceptions | Foundations: throw and catch in one file. Mod 05: decide *which layer* catches. |
+| B17 | F26/F27 DTO + Jackson → 09 Serialization, 13 API design | A DTO is the shape on the wire; the domain model is the shape in your program. |
+| B18 | F24 Singleton → 02/11 DI | The Singleton is the problem DI solves: one shared instance without a global. |
+| B19 | F20 casting `(Hunter)` → 04/05 polymorphism | A cast is a sign the design wants a polymorphic method. |
+
 ## What this means for Phase 5
+
+Revised after the scope and depth answers (Foundations included, teach-from-zero):
+
+- **Teach-from-zero** means C19, C23, C29–C32 get full cards, not refreshers.
+- **~57 concept cards** after merges; final list in [00-curriculum.md](../00-curriculum.md#concept-cards).
+- **8 module-local lessons** (debugger, overflow, StringBuilder internals, utility classes, binary search, filter
+  expressions, hash lookup, stack-based matching).
+- **100 activity debriefs**, one per inventory row (29 Foundations + 71 ATA).
+- Notes are folded into the module overviews (`00-module.md`) and debriefs.
+
+<details><summary>Original (pre-answer) estimate</summary>
+
 
 - **~45 concept cards** after merges (e.g. C34+C35+C74 → `interfaces-and-abstract-classes.md`; C39–C42 →
   `exceptions.md`; C87–C91 → `caching.md`; C102+C103 → `window-techniques.md`).
@@ -208,3 +252,5 @@ from the earlier card).
 - **71 activity debriefs**, one per inventory row.
 - The depth answer (§11 Q3) decides whether C19, C23, C29–C32 get full cards (teach-from-zero) or one-paragraph
   refreshers pointing to Foundations (reference manual).
+
+</details>

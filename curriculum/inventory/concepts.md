@@ -11,7 +11,8 @@ status: draft
 [ADDED] Every distinct concept the activities touch, deduplicated. **T** = the activity exercises it directly (it's
 the point of the activity). **A** = the activity silently assumes it (you need it to start, but nothing teaches it).
 Activity IDs are `Module.Activity` from [inventory.md](inventory.md) (e.g. `05.Portfolio` = Mod 05, Mocks/Portfolio;
-`P2` = unit-two project, `P3`…`P5`, `LBC`, `CAP`).
+`P2` = unit-two project, `P3`…`P5`, `LBC`, `CAP`). Foundations activities are `F01`…`F29`; their effect on the tables
+below is in [G. Foundations](#g-foundations-track) — the A–F tables describe the ATA repos alone, as first inventoried.
 
 The `A` column is the important one: it's the list of things the boot camp expected you to already know.
 
@@ -151,6 +152,52 @@ The `A` column is the important one: it's the list of things the boot camp expec
 | C105 | Greedy algorithms (and when greedy is wrong) | 18.Backpacking, 18.MeetingRoom | — |
 | C106 | Sorting as preprocessing | 18.Backpacking, 18.MeetingRoom, 18.ThreeSum | 03.UserPageVisit (sort-then-group) |
 
+## G. Foundations track
+
+[ADDED] Added after you confirmed the Foundations repos are in scope. Two parts: existing concepts the Foundations
+repos teach (which changes their trap status), and concepts that only Foundations needs.
+
+### Existing concepts taught (T) or assumed (A) by Foundations
+
+| ID | Concept | T in Foundations | A in Foundations | Effect |
+|---|---|---|---|---|
+| C01 | Gradle | — | F13 → F29 | still never taught; now first hit at F13 |
+| C02 | JUnit 5 | — (tests are provided and run, not written) | F13 → F29 | first *read* at F13; first *written* still 02 |
+| C11 | UML class diagrams | F22 (read), F23 (draw) | — | **resolved** before 03 (PlantUML syntax still new at 03) |
+| C19 | Classes, objects, constructors | F14, F15, F19 | F20 → F29 | **resolved** (was never taught) |
+| C20 | Encapsulation | F15 (private fields + getters), F19 | — | **resolved** before 01 |
+| C23 | Arrays | F05, F07, F08, F13 | — | **resolved** before 01 |
+| C24 | StringBuilder | F16 (how) | F18 | **resolved** as "how"; the *why* (immutability) stays THIN |
+| C28 | List / ArrayList | F17, F18, F21 | — | taught "how" before 03; `ArrayList` vs `LinkedList` still 03 |
+| C32 | Generics | — | F17 (`ArrayList<String>`) | still never taught; first hit moves to F17 |
+| C33 | Enums | F21 (`enum Priority`, no fields) | — | **resolved** before 03 (enums *with fields* still new) |
+| C34 / C35 | Interfaces / abstract classes | F22, F23 | — | first contact moves to F22 |
+| C36 / C37 | Inheritance / polymorphism (cast to subclass) | F20, F21 | — | first contact moves to F20 |
+| C39–C41 | Exceptions, custom exceptions, try/catch | F25, F28 | — | first contact moves to F25 |
+| C43 | Validation / guard clauses | F15 (withdraw guard), F25 (`isValid`), F28 | — | **resolved** before 01 |
+| C44 | `static final` constants | F20 | F09 (`public static` helpers) | first contact moves to F20 |
+| C56 | Jackson JSON | F26, F27 (serialize + deserialize) | F24 (provided code), F29 | first contact moves to F24/F26 |
+| C60 | Console input (`Scanner`) | F04, F10, F18, F25, F28 | — | **resolved** (was never taught) |
+| C69 | DTOs vs domain models | F24, F26, F27, F29 (DTO named, not contrasted) | — | THIN earlier; still needs the contrast |
+
+### Concepts only Foundations needs
+
+| ID | Concept | T | A |
+|---|---|---|---|
+| C107 | Running a Java program: `main`, compile/run, IDE run configuration | F01 | F02 → F12 |
+| C108 | Variables, primitive types (`int`, `double`), arithmetic, precedence, int vs double division | F02, F04 | everything after |
+| C109 | Conditionals and boolean logic (`if/else if/else`, `&&`, `||`, `%`, "most restrictive first") | F03, F04 | everything after |
+| C110 | Loops: `while`, `for`, for-each, `do-while`, infinite loops, accumulators | F06, F07, F08 | F10 → F29 (`do-while` first in F25 unannounced) |
+| C111 | Methods: parameters, return values, `public static` helpers, overloading | F09, F10, F26 (overloaded `formatURL`) | F15 (overloaded constructors) |
+| C112 | `String` API: `substring`, `split`, `indexOf`, `toCharArray`, case-insensitive compare | F12, F10 | F16, F18 |
+| C113 | Overriding `toString` | F21, F24 | F27 |
+| C114 | HTTP basics: URL, query string, GET vs PUT, status codes, Java `HttpClient` | F26, F27, F29 | F24 (provided) |
+| C115 | Reading files; CSV parsing | F28 | F25 (`fortunes.txt` provided) |
+| C116 | 2-D arrays | F28 | — |
+| C117 | Singleton pattern | F24 | — |
+| C118 | Third-party libraries via Gradle dependencies (Apache Commons `ArrayUtils`, Jackson) | F13 | F24 → F29 |
+| C119 | `Random` and simulation loops | F13, F14, F20 | F29 |
+
 ## Counts
 
 - 106 distinct concepts.
@@ -158,3 +205,13 @@ The `A` column is the important one: it's the list of things the boot camp expec
 - 17 more are **assumed before they are taught** (an `A` activity comes earlier than the first `T`): C09, C11, C15,
   C20, C23, C24, C33, C42, C43, C55, C63, C64, C70, C75, C85, C91, C106.
 - Together, these 42 are the prerequisite traps; see [gaps.md](gaps.md).
+
+**After adding Foundations (F01–F29):**
+
+- 119 distinct concepts (106 + 13 Foundations-only, C107–C119).
+- **23 never taught** — C19 and C60 are now taught by Foundations.
+- **11 assumed before taught** — C11, C20, C23, C24, C33, C43 are now taught before ATA needs them. Remaining:
+  C09, C15, C42, C55, C63, C64, C70, C75, C85, C91, C106.
+- **34 prerequisite traps** (down from 42). Foundations-only concepts C107–C119 are all taught where first used,
+  except C110 `do-while` (first appears in F25 without introduction) and C111 overloading (constructors overloaded in
+  F15 before overloading is named in F26).

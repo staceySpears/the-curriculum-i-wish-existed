@@ -1,5 +1,5 @@
 ---
-repo: all (21 Kenzie ATA repositories)
+repo: all (29 Kenzie Foundations + 21 Kenzie ATA repositories)
 activity: all
 concepts: n/a
 gap_types: n/a
@@ -8,13 +8,16 @@ status: draft
 
 # Phase 1 — Inventory
 
-[ADDED] Flat, ordered map of every activity in the Kenzie ATA repositories. Nothing here is curriculum yet; it is the
+[ADDED] Flat, ordered map of every activity in the Kenzie Foundations (F01–F29) and ATA (01–21) repositories. Nothing here is curriculum yet; it is the
 ledger the curriculum must reconcile against (every row below must end up with a pre-lesson and a debrief).
 
 ## How to read this
 
-- **Module order is PROPOSED, not confirmed.** Repos are ordered by week number; the six non-week repos (unit projects,
-  code puzzles, LBC, capstone) are slotted where their technology first appears. See [open questions](#open-questions).
+- **Module order — confirmed by you:** Foundations track first (F01–F29), then ATA (01–21). ATA repos are ordered by
+  week number; the six non-week repos (unit projects, code puzzles, LBC, capstone) are slotted where their technology
+  first appears. **The order *inside* Foundations is inferred** from repo prefixes (`intro` → `datastruct` → `design` →
+  `realworld` → capstone) and from each repo referring back to earlier ones (e.g. Methods: "In previous activities in
+  this unit, a displayArray() method was provided"). No repo states its own sequence number.
 - **Instructions column:**
   - `md` — a markdown file checked into the repo explains the task (primary source).
   - `code` — instructions exist only as Javadoc / `PARTICIPANTS:` / `TODO` / `PHASE n:` comments in starter code.
@@ -27,6 +30,43 @@ ledger the curriculum must reconcile against (every row below must end up with a
   tests*, *Group Work / Group Activity*, *I Do / We Do / You Do*.
 
 ## Summary
+
+### Foundations track (prerequisite; one activity per repo)
+
+| # | Repo | Kind | Build | Instr. |
+|---|---|---|---|---|
+| F01 | hello-world | assessment | bare `Main.java` (IntelliJ) | code |
+| F02 | intro-activity-variables-and-numbers | activity | IntelliJ `src/` | code |
+| F03 | intro-activity-conditionals | activity | IntelliJ | code |
+| F04 | intro-assessment-decision-making | assessment (3 programs) | IntelliJ | code |
+| F05 | intro-activity-arrays | activity | IntelliJ | code |
+| F06 | intro-activity-while-loops | activity | IntelliJ | code |
+| F07 | intro-activity-for-loops | activity | IntelliJ | code |
+| F08 | intro-assessment-programming-logic | assessment | IntelliJ | code |
+| F09 | intro-activity-methods | activity | IntelliJ | code |
+| F10 | intro-assessment-iterating | assessment | IntelliJ | code (method names only) |
+| F11 | intro-activity-mad-libs | activity | IntelliJ | **none** |
+| F12 | intro-activity-manipulating-strings | activity | IntelliJ | code |
+| F13 | datastruct-activity-modifying-arrays | activity | Gradle + JUnit | code + tests |
+| F14 | datastruct-activity-creating-classes | activity | Gradle + JUnit | code + tests |
+| F15 | datastruct-assessment-classes | assessment | Gradle + JUnit | code + tests |
+| F16 | datastruct-activity-dynamic-strings | activity | Gradle + JUnit | code + tests |
+| F17 | datastruct-activity-dynamic-arrays | activity | Gradle + JUnit | code + tests |
+| F18 | datastruct-assessment-dynamic-lists | assessment | Gradle + JUnit | code + tests |
+| F19 | design-activity-oop-abstraction | activity | Gradle + JUnit | tests |
+| F20 | design-activity-oop-statics-constants | activity | Gradle + JUnit | code + tests |
+| F21 | design-assessment-oop | assessment | Gradle + JUnit | code + tests |
+| F22 | design-activity-package-interfaces | activity | Gradle + JUnit | code + UML png + tests |
+| F23 | design-activity-package-architecting | activity | Gradle + JUnit | code + UML png + tests |
+| F24 | design-assessment-package | assessment | Gradle + JUnit + Jackson | code + tests |
+| F25 | realworld-activity-exceptions | activity | Gradle + JUnit | code + tests |
+| F26 | realworld-activity-input-http | activity | Gradle + JUnit + Jackson | code + tests |
+| F27 | realworld-assessment-input-output | assessment | Gradle + JUnit + Jackson | code + tests |
+| F28 | realworld-assessment-working-with-files | assessment | Gradle + JUnit | code + tests |
+| F29 | foundations-capstone | project | Gradle + JUnit + Jackson | code (requirements block) |
+| | **Total** | **29** | | |
+
+### ATA track
 
 | # | Repo | Activities | With md instructions |
 |---|---|---|---|
@@ -53,10 +93,52 @@ ledger the curriculum must reconcile against (every row below must end up with a
 | 21 | ata-capstone-project (team) | 1 | 0 |
 | | **Total** | **71** | **6** |
 
+**Grand total: 100 activities** (29 Foundations + 71 ATA).
+
 **Missing weeks:** no repos exist for weeks 3, 6, 9–11, 13, 15, 18–19, 21–24, 26–27. The curriculum cannot map what
 isn't there; Module numbers therefore don't equal week numbers.
 
 ## Inventory table
+
+### Foundations inventory table
+
+Every Foundations README says only "Follow the instructions on lms.kenzie.academy" (or is empty), so `code` below means
+numbered exercise comments in `Main.java` with "This should print: …" expected-output lines. These are unusually good
+primary sources: the expected output is the spec.
+
+| Mod | Repo | Activity | One-line purpose | Instr. |
+|---|---|---|---|---|
+| F01 | hello-world | Main | Print "Hello World!" and your name; prove the toolchain runs. | code |
+| F02 | intro-activity-variables-and-numbers | Main | 9 exercises: print literals, arithmetic, operator precedence, `int` vs `double`, camelCase naming; expected output listed at bottom. | code |
+| F03 | intro-activity-conditionals | Main | `if / else if / else`, `%` for even/odd, compound conditions; "check the most restrictive condition first". | code |
+| F04 | intro-assessment-decision-making | LifetimeSupply, FutureAge, TemperatureConversion | Three `Scanner`-driven console programs: compute and format a result from user input; branch on unit `c`/`f`; int vs double division. | code |
+| F05 | intro-activity-arrays | Main | Access by index, last element, sum by hand, create/initialize, `length`, update at index. | code |
+| F06 | intro-activity-while-loops | Main | 10 `while` katas: count up/down, evens/odds, multiples of 5, fix an infinite loop. | code |
+| F07 | intro-activity-for-loops | Main | `for` katas, then over an array: print, filter < 20, product, max, filter ≥ 10 into a new array. | code |
+| F08 | intro-assessment-programming-logic | Main | One array → largest, smallest, sum, average (double), evens, odds, divisible by 8. | code |
+| F09 | intro-activity-methods | Main | Write `public static` helpers `displayArray`, `convertString`, `countLetter`; call them from katas. | code |
+| F10 | intro-assessment-iterating | Main | Text analyzer: prompt for a string, then count vowels/punctuation/letters/words, longest/shortest word, last three words — each in its own method. | code |
+| F11 | intro-activity-mad-libs | Main | Only `"Welcome to Mad Libs!"` survives; no instructions, no solution. Presumed: prompt for words with `Scanner`, print a story. | none |
+| F12 | intro-activity-manipulating-strings | Main | `substring`, `split`, `indexOf`/`lastIndexOf`, `toCharArray`, for-each counting (case-insensitive). | code |
+| F13 | datastruct-activity-modifying-arrays | Main | In-place modify, random fill, filter into a right-sized array (loop twice), sum, replace, in-place reverse with temp; then Apache `ArrayUtils.reverse` / remove last occurrence. | code + tests |
+| F14 | datastruct-activity-creating-classes | Dice, Main | Write a `Dice` class (fields + `roll`/`getTotal`), roll 1000 times, re-roll on 1s. | code + tests |
+| F15 | datastruct-assessment-classes | Account, Main | `Account` with private fields, overloaded constructors, deposit/withdraw guards; `transferBetween` must leave both accounts unchanged on failure. | code + tests |
+| F16 | datastruct-activity-dynamic-strings | Main | `StringBuilder`: construct, `append` (not `+`), `replace` by index, build "A, B, and C." sentence. | code + tests |
+| F17 | datastruct-activity-dynamic-arrays | Main | `ArrayList`: create, `size`, `get`, count matches, `set`, `Collections.sort`, to/from `String[]`. | code + tests |
+| F18 | datastruct-assessment-dynamic-lists | Main | RSVP console app: loop until blank input, store names in a list, format 1 / 2 / 3+ names with `StringBuilder`. | code + tests |
+| F19 | design-activity-oop-abstraction | Clock, ToDoList (+ToDoItem), Wallet | Model three classes from tests: default vs full constructors, getters/setters, invalid values fall back to defaults. | tests |
+| F20 | design-activity-oop-statics-constants | Traveler, Hunter, Doctor, Wagon, Main | Wagon-trail simulation: `Hunter`/`Doctor` extend `Traveler`; declare `static final` constants (`HUNT_DAYS`, `MAX_DAYS`, …); casting to call subclass behavior; Parts One and Two. | code + tests |
+| F21 | design-assessment-oop | Note, StickyNote, Priority, Main | `enum Priority`; `StickyNote` extends `Note`; override `toString`; static list helpers add/peel/filter active/filter by priority. | code + tests |
+| F22 | design-activity-package-interfaces | OrderSystem, Main | Implement a provided UML diagram: interfaces `Customer`, `Payment`; abstract classes `OrderSystem`, `Order`, `Menu`, `MenuItem`. | code + png + tests |
+| F23 | design-activity-package-architecting | Game, Main | Design your own UML (blank canvas + given `DealerService`/`CardSetDTO`), then implement abstract `Player`, `CardHand`, `Card`, `Game`, and a `Poker` game. | code + png + tests |
+| F24 | design-assessment-package | Logger, BookRequest, LibraryBook, Main | Singleton `Logger`; call an Open Library search through provided HTTP + Jackson code; build `LibraryBook` objects; override `toString`. | code + tests |
+| F25 | realworld-activity-exceptions | Main | Fortune/lucky-number menu: wrap loop in try/catch, choose the right exception for `parseInt`, throw `IllegalArgumentException`, define `CustomEmptyStringException extends Exception`; reads `fortunes.txt`. | code + tests |
+| F26 | realworld-activity-input-http | ActivityDTO, Main | Build query-string URLs (overloaded `formatURL`), HTTP GET, map JSON → `ActivityDTO` with Jackson, format output, handle "no activity found". | code + tests |
+| F27 | realworld-assessment-input-output | FruitDTO, FruitHttpClient, Main | Generate a DTO (nested `Nutritions`), GET a list of fruits by URL variant, serialize a DTO to JSON and PUT it. | code + tests |
+| F28 | realworld-assessment-working-with-files | Main | Read a weather CSV, drop header, load a 2-D array; validate week/day input with `NumberFormatException` and custom `InvalidWeekException` / `InvalidDayOfWeekException`. | code + tests |
+| F29 | foundations-capstone | Main, CustomHttpClient, Clues/CluesDTO/Category/Game | Open-ended trivia console game: write `sendGET`, deserialize clues JSON, ask 10 random questions, score answers. Requirements block only; "The rest is up to you." | code |
+
+### ATA inventory table
 
 | Mod | Repo | Activity (path) | One-line purpose | Instr. |
 |---|---|---|---|---|
@@ -142,6 +224,9 @@ isn't there; Module numbers therefore don't equal week numbers.
 | `ata-week-17/.../resources/gsiDesign.txt` | Question set for designing the `GetEventsForOrganizer` GSI (your answers filled in). |
 | `ata-week-17/.../resources/*-tabledesign.txt` | Your table designs for Cartons / Receipts / Recipes (keys + attribute types). |
 | `ata-week-20/IntegrationTestPlan.md` | Template: per use case, test name, acceptance criteria, endpoint, GIVEN/WHEN/THEN, cleanup (your answers partially filled in). |
+| `design-activity-package-interfaces/Activity-*.png` | **Foundations primary source.** UML class diagram for the order system: `Customer`, `Payment` (dashed dependency from Order System), `Order System` composes `Menu`, `Menu`/`Order` aggregate `MenuItem`; fields and method signatures with `+`/`-` visibility. |
+| `design-activity-package-architecting/Activity-*.png` | **Foundations primary source.** Blank "Create your UML class diagram here" canvas with only `DealerService.deal(int): CardSetDTO` given. The design is yours to produce. |
+| `design-*/library.uml` | IntelliJ UML diagram files (binary-ish IDE format); artifacts, not instructions. |
 | PlantUML (`*.puml`) in weeks 4, 5, 7, 16, 17, unit-two | Class diagrams. Treated as artifacts, not instructions; ShoppingAdvisor Phase 1 tests check the diagram. |
 
 ## Flags (found, not fixed)
@@ -161,10 +246,26 @@ isn't there; Module numbers therefore don't equal week numbers.
 11. Redundancy: Mod 12 `GroupActivity/IceCream` ≈ Mod 13 `IceCreamParlor` Phases 1–3 (same service, same three lambda tasks).
 12. Two repos (`ata-lbc-project-syedTshah22`, `ata-capstone-project-andrisr`) are team repos owned by teammates; content may not be all yours.
 
+Foundations flags:
+
+13. F13 `modifying-arrays` — the test file's exercise numbering disagrees with `Main.java`: tests call Ex1 "fill with random", Ex2 "increment", and Ex8 "return 3 random elements… shuffled in place"; `Main.java` has Ex1 increment, Ex2 random, Ex8 "remove the last occurrence". `Main.java` is treated as authoritative (its expected-output lines match).
+14. F17 `dynamic-arrays` — test comment for Ex4 says "Print each element in input"; `Main.java` Ex4 is "count the number of times you find 'Cake'".
+15. F06 `while-loops` — odd-numbers kata says "(This should include the number 9, and the number 1…)"; the range is 1–19, so it should say 19.
+16. F03 `conditionals` — the fourth exercise reuses the heading "Determining a color" but is about number ranges (copy-paste).
+17. F04 `TemperatureConversion` — "print your answer to the browser window" (JavaScript-course remnant; it's the console) and "Step File:" (should be "Step Five").
+18. F14 `creating-classes` — "Now, the dice 1000 times again." (missing "roll").
+19. F25 `exceptions` — comment says "throw a custom Exception of type CustomWhiteSpaceException"; the class to write and the test use `CustomEmptyStringException`.
+20. F15 README title says "Activity … Class Visbility" (typo; repo is an assessment). F21 README is empty; F27/F29 READMEs are title-only.
+21. F22 UML shows `Payment` methods as private (`-confirmPayment`, `-printReceipt`) while `OrderSystem.java` says `Payment` is an interface — interface methods are implicitly public. The diagram's visibility marks are wrong for an interface.
+22. F11 `mad-libs` has no instructions and no solution; it cannot be mapped beyond its title. Its pre-lesson/debrief will be marked as reconstructed.
+23. Several Foundations files contain **your own learner notes** (e.g. "I was only able to complete this by watching the Loom video", "Targeted Session: StringBuilder 11-04-21", attempts left in comments). These are history, not instructions; they are not quoted as instructions.
+24. External services the Foundations activities call — `boredapi.com`, `fruityvice.com`, `openlibrary.org`, `jservice.kenzie.academy` — may no longer be online. The debriefs say how to proceed offline using the JSON files checked into the repos (`input.txt`, `demo.txt`, `all_fruits.json`, `clues.json`).
+
 ## Open questions
 
-Blocking Phase 4 ordering (see the main hand-off reply):
+All resolved:
 
-- Placement of `code-puzzles-set-one/two`, `lbc-project`, and each unit project relative to the weeks.
-- Whether the non-ATA Kenzie repos in your account (`intro-*`, `datastruct-*`, `design-*`, `realworld-*`,
-  `foundations-capstone`, `hello-world`) are a prerequisite "Foundations" track that should be Module 00.
+- **Order:** proposal accepted (Foundations F01–F29, then ATA 01–21 as listed).
+- **Scope:** team repos (LBC, capstone) and Foundations repos included.
+- **Depth:** teach-from-zero.
+- **Format:** plain markdown.
