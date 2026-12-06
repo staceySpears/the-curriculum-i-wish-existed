@@ -84,6 +84,10 @@ public interface BookRepository extends CrudRepository<BookRecord, String> {}   
 - Long-running HTTP services with several endpoints, which is what modules 13–21 build.
 - When you want conventions, testing support (`@SpringBootTest`, `MockMvc`), and a large ecosystem.
 
+- [ADDED] **Derived queries:** Spring Data reads a repository method's *name* and generates the query: `findByAuthor(String)`
+  queries on the `author` attribute (with DynamoDB, through the GSI annotated on that field). Rename the field or the
+  method and the query changes (ATA 16 `BookRepository`).
+
 ## When NOT to use it / alternatives
 - A single small function triggered by events may be simpler as a Lambda ([aws-lambda](aws-lambda.md)). Spring's startup
   time makes cold starts worse.

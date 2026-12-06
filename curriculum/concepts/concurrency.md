@@ -66,6 +66,12 @@ Each task **returns** its result instead of adding to a shared counter, so there
 - Independent, I/O-bound tasks (database calls, HTTP calls) that can overlap.
 - Background or periodic work that must not block request threads.
 
+- [ADDED] **Fan-out / fan-in:** submit every task first and keep the `Future`s (fan-out), then call `get()` on each to
+  collect results (fan-in). Calling `get()` right after each `submit` makes the work sequential again (ATA 20 Task 3).
+- [ADDED] **Check-then-act race:** "read a value, decide, write" is not atomic even when each step uses a thread-safe
+  collection. Another thread can change the data between the read and the write. Re-read inside the critical step or use
+  an atomic operation (ATA 15's reservation closer).
+
 ## When NOT to use it / alternatives
 - Small or CPU-trivial work: thread overhead outweighs the gain.
 - When order and simplicity matter more than speed. Sequential code is far easier to debug.

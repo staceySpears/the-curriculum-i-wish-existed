@@ -71,6 +71,10 @@ void widget_extendsBaseWidget() {
 - **Introspection** only in graded or teaching settings, to force a particular design.
 - **Coverage** to find untested code, not as a target in itself.
 
+- [ADDED] **Testcontainers:** a test library that starts a Docker container (e.g. `amazon/dynamodb-local`) for the test run
+  and stops it afterwards, so integration tests get a real dependency without a shared server. The team-project
+  templates' `DynamoDbInitializer` uses it; Docker must be running.
+
 ## When NOT to use it / alternatives
 - Don't write integration tests for logic branches. They're slow and don't tell you which piece broke.
 - Don't chase 100% coverage. High coverage with weak assertions proves nothing (a test with no `assert` still "covers"

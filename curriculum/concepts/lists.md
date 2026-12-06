@@ -80,8 +80,10 @@ Node<String> head = new Node<>("a", new Node<>("b", null));
 - [ACTIVITY] **F18** collects attendees into a list in an input loop. **F21** keeps `ArrayList<StickyNote>` and filters
   it (`getActiveNotes`, `getPriorityNotes`).
 - [ACTIVITY] **ATA 03 Lists/ItineraryList**: an `Itinerary` backed by `List<Destination>`, with index errors.
-- [ACTIVITY] **ATA 08 Recursion/LinkedList**: you write recursive `sum/reverse/size/contains/max/get/equals/hashCode` on
-  your own singly linked list. That's where the node model above stops being abstract.
+- [ACTIVITY] **ATA 08 Recursion/LinkedList**: you write recursive `sum/reverse/size/contains/max/equals/hashCode` on a
+  provided singly linked list (`get`, `addFirst`, `addLast` are given). That's where the node model above stops being abstract.
+- Bridge B05: a node that points to "the rest of the list" is a recursive structure. See [recursion](recursion.md), and
+  [grids-and-bfs](grids-and-bfs.md) for the same node idea generalised to graphs.
 - Bridge B14: Foundations used a growable list; **ATA 03 ATAStringBuilder** makes you implement the growth.
 
 ## Check yourself

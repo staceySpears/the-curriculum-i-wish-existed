@@ -80,6 +80,10 @@ try (Jedis jedis = pool.getResource()) {
 - Expensive computations or slow, rate-limited dependencies.
 - **Distributed** when you run multiple instances that must see the same cached values, or need the cache to survive deploys.
 
+- [ADDED] **Connection pool (`JedisPool`):** opening a Redis connection per call is slow, so a pool keeps a few open and lends
+  them out. Always return one with try-with-resources (`try (Jedis jedis = pool.getResource()) { … }`); a leaked
+  connection eventually empties the pool and calls hang (ATA 19, 20).
+
 ## When NOT to use it / alternatives
 - Data that must be exactly current (account balances, inventory at checkout).
 - Write-heavy data, where you'd invalidate more often than you'd hit.
@@ -135,7 +139,8 @@ try (Jedis jedis = pool.getResource()) {
    before it expires.
 2. Each server has its own cache. An update on one server (and its invalidation) doesn't reach the others, so different
    requests see different data.
-3. `maximumSize` (bounds memory) and `expireAfterWrite`/`expireAfterAccess` (bounds staleness).
+3. `maximumSize` (bounds memory) and `expireAfterWrite` (bounds staleness). `expireAfterAccess` evicts idle entries but
+   does *not* bound staleness: every read resets its clock, so a hot entry can stay stale indefinitely without invalidation.
 4. With no delimiter, different (userId, year) pairs can produce the same string and collide.
 5. So callers don't change. DI swaps in the caching version, and caching stays a separate concern (the decorator pattern).
 </details>

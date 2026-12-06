@@ -9,7 +9,7 @@ needed. **Start at [00-curriculum.md](00-curriculum.md).**
 | 2 Concept extraction | [inventory/concepts.md](inventory/concepts.md) | draft |
 | 3 Gap analysis | [inventory/gaps.md](inventory/gaps.md) | draft |
 | 4 Spine | [00-curriculum.md](00-curriculum.md) | draft |
-| 5 Lessons & cards | `modules/`, `concepts/` | in progress |
-| 6 QA | `qa/checklist.md` | not started |
+| 5 Lessons & cards | `modules/` (50 modules, 99 debriefs, 8 local lessons), `concepts/` (57 cards) | draft, complete |
+| 6 QA | [qa/checklist.md](qa/checklist.md) | done (re-run: `python3 qa/check.py .`) |
 
 Tags: `[ACTIVITY]` = sourced from the repos. `[ADDED]` = written to fill a gap.
